@@ -1,0 +1,200 @@
+@import url(dropdown.css);
+/* Frost over warm paper. Every surface starts opaque on browsers without blur. */
+:root{
+ --bg:#e7e9de;--ink:#122b23;--muted:#334b41;--edge:#33584234;--solid:#f7f8ef;--sub:#dde9df;
+ --primary:#124c3b;--on:#fffdf5;--expense:#a53522;--income:#0b6143;
+ --panel:var(--solid);--well:#fbfcf6;--panel-strong:#fafbf5;--tint:#1967441a;
+ --rim:#ffffffde;--rim-dim:#ffffffb5;--frost:none;--radius:clamp(24px,2.25vw,34px);--control:18px;--curve:14px;--round:999px;--circle:50%;
+ --grain:url(/shared/assets/studio/frost.png);--vellum:url(/shared/assets/studio/vellum-day.webp);
+ --depth:inset 0 1px 0 #fff9,inset 0 -1px 0 #244a3714,0 14px 35px #16382716,0 3px 6px #112a1d0c;
+ --floating:inset 0 1px 0 #fff9,0 18px 48px #10291823,0 2px 8px #10291810;
+ --control-depth:inset 0 1px 0 #fff9,0 1px 3px #162b2012;
+ --accent:#14503c;--accent-text:#fffdf4;--stage:#eeede2;--glass-pad:clamp(17px,2.15vw,31px)
+}
+:root[data-theme=dark]{
+ --bg:#0f1c19;--solid:#1e312b;--sub:#283f36;--ink:#f6f3e7;--muted:#c3d1c8;--edge:#c7dfcd36;
+ --primary:#b8e2c5;--expense:#ffac93;--income:#8edebb;--on:#0c2f22;
+ --panel:var(--solid);--well:#273d35;--panel-strong:#223b31;--tint:#b4edcc21;
+ --rim:#ecfff347;--rim-dim:#f3fff832;--vellum:url(/shared/assets/studio/vellum-night.webp);
+ --depth:inset 0 1px 0 #fafff522,inset 0 -1px 0 #091b1b2d,0 14px 36px #04161138,0 3px 6px #070e0926;
+ --floating:inset 0 1px 0 #fff1,0 16px 44px #0005,0 3px 10px #0003;
+ --control-depth:inset 0 1px 0 #fff1,0 2px 3px #0001;
+ --accent:#b9dfc1;--accent-text:#0a2b20;--stage:#101c18
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :root{--frost:blur(33px) saturate(140%);--panel:rgba(255,255,248,.355);--well:rgba(255,255,255,.385);--panel-strong:rgba(248,251,243,.73);--accent:rgba(12,73,54,.94)}
+ :root[data-theme=dark]{--panel:rgba(23,46,42,.465);--well:rgba(221,251,240,.095);--panel-strong:rgba(20,43,39,.815);--accent:rgba(188,231,201,.93)}
+}
+html{background:var(--bg)}
+body:not(#home){isolation:isolate;background:none;min-height:100dvh}
+body:not(#home):before,#home:before{
+ content:'';position:fixed;inset:-8%;z-index:-2;pointer-events:none;opacity:1;mix-blend-mode:normal;
+ background:var(--vellum) center/100% 100% no-repeat
+}
+body:not(#home):after,#home:after{
+ content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;height:auto;
+ background:url(/shared/assets/studio/engraving.webp) center/cover no-repeat;opacity:.58;mix-blend-mode:multiply
+}
+[data-theme=dark] body:not(#home):after,[data-theme=dark] #home:after{filter:invert(1);mix-blend-mode:screen;opacity:.39}
+body .topbar,body .card,body .allocation,body .dock,body dialog,body .toast,
+#home .mast,#home .ledger,#home .reminder,#home #links.open,#home details{
+ background:var(--grain),linear-gradient(135deg,#ffffff0d,transparent 75%),var(--panel);border:1px solid var(--rim);box-shadow:var(--depth);
+ border-radius:var(--radius);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)
+}
+body .topbar,body .dock,body dialog,body .toast,#home #links.open{background:var(--grain),var(--panel-strong);box-shadow:var(--floating)}
+body .card{padding:var(--glass-pad)}
+body .topbar{margin-top:max(14px,env(safe-area-inset-top));padding:10px clamp(13px,2vw,28px);border-radius:var(--radius);box-shadow:var(--depth);background:var(--grain),var(--panel)}
+body .topbar .row{gap:8px}
+body .topbar .brand{letter-spacing:-.052em}
+body .btn,body .icon-btn,body .choice-button,body input:not([type=checkbox]),body textarea,body .tabs,
+body #profile,#home #theme,#home #menu,#home .signin,#home .action,body .text-btn{
+ background:var(--grain),var(--well);border:1px solid var(--rim-dim);border-radius:var(--control);
+ box-shadow:var(--control-depth);backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost)
+}
+body .btn,body .choice-button,body input:not([type=checkbox]),body textarea,body .text-btn{border-color:color-mix(in srgb,var(--ink) 19%,var(--rim-dim))}
+body .choice-button[aria-expanded=true]{border-color:var(--primary)}
+body .choice-button[aria-invalid=true]{border-color:var(--expense)}
+body .btn.primary,#home .action,body .toast{background:var(--accent);color:var(--accent-text);border:1px solid #ffffff3b;box-shadow:0 6px 17px #0d382424,inset 0 1px 0 #fff2}
+body .toast.bad{background:#8f281eec;color:white}
+body .toast{border-radius:var(--control);z-index:40}
+body .text-btn{padding:7px 13px;font-size:14px;text-decoration:none;flex-shrink:0}
+body .tabs{gap:4px;padding:4px;border-radius:var(--control);min-width:0}
+body .tabs button{border:1px solid transparent;border-radius:var(--curve);min-height:42px;font-weight:650;line-height:1.3}
+body .tabs [aria-pressed=true]{color:var(--accent-text);background:var(--accent);border-color:var(--rim-dim);box-shadow:0 2px 7px #1a423717}
+body .tabs [aria-pressed=false]:hover,body .item:hover{background:var(--tint)}
+body input:not([type=checkbox]):focus,body textarea:focus,body .choice-button:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+@media(forced-colors:none){
+ .check input[type=checkbox]{
+  appearance:none;display:grid;place-items:center;padding:0;inline-size:19px;block-size:19px;
+  border-radius:calc(var(--curve) / 2);border:1px solid var(--muted);
+  background:var(--grain),var(--well);box-shadow:var(--control-depth)
+ }
+ .check input:checked{background:var(--primary);border-color:var(--primary);color:var(--on)}
+ .check input:checked:after{
+  content:'';width:5px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;
+  transform:translateY(-1px) rotate(45deg)
+ }
+}
+body .item{gap:11px}
+body .tile{border-radius:var(--control);background:var(--tint);height:39px;width:39px}
+body .avatar{border:2px solid var(--rim);box-shadow:var(--depth)}
+body .track{border-radius:var(--round);background:var(--tint)}
+body .track i{border-radius:inherit}
+body .dock{
+ width:min(550px,calc(100% - 26px));padding:6px;gap:3px;bottom:calc(max(12px,env(safe-area-inset-bottom)));
+ border-radius:var(--radius);z-index:15;box-shadow:var(--floating)
+}
+body .dock [aria-current]{background:var(--tint);box-shadow:inset 0 0 0 1px var(--rim-dim)}
+body .dock a{border-radius:var(--control);position:relative}
+body .dock .add svg{outline:1px solid #fff6;background:linear-gradient(145deg,#287656,#0e4535);box-shadow:0 4px 14px #022d213b;margin-top:-18px}
+body .dock .pending:after{content:'';position:absolute;bottom:0;left:20%;width:60%;height:2px;background:var(--primary);animation:pending .67s ease infinite alternate}
+@keyframes pending{to{opacity:.25;transform:scaleX(.38)}}
+body:has(.dock){height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.page-scroll{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scroll-behavior:smooth;scroll-padding-block:18px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+body:has(.dock) main.shell{padding-bottom:22px}
+body .dock{position:relative;inset:auto;transform:none;flex:none;margin:16px auto max(12px,env(safe-area-inset-bottom))}
+body .allocation{bottom:8px}
+@media(max-height:510px) and (orientation:landscape){
+ body .dock{margin-block:9px 4px;padding:3px}
+ body .dock a{flex-direction:row;min-height:44px;gap:8px}
+ body .dock .add svg{margin:0;height:39px;width:39px;padding:9px}
+}
+html:has(.dock){scroll-padding-block:24px calc(120px + env(safe-area-inset-bottom));overflow-x:clip}
+body:has(.dock) main:focus{outline:0}
+body dialog{padding:var(--glass-pad);max-height:min(88dvh,960px)}
+body dialog::backdrop{backdrop-filter:blur(7px);background:#041b15a1}
+body dialog.tour::backdrop{backdrop-filter:none}
+body .thirds .card{padding:clamp(14px,1.45vw,22px)}
+body .limits .card{padding:15px var(--glass-pad)}
+body .limits .tile{width:36px}
+body .limits{gap:16px}
+body #balance{margin:0;padding:var(--glass-pad);border:1px solid #ffffff4d;background:var(--grain),linear-gradient(130deg,#0b4433ee,#175d48d9);border-radius:var(--radius)}
+body #my-budget,body #spending{padding:var(--glass-pad);margin:0;border-color:var(--rim)}
+body #spending .tabs{min-width:0}
+body #spending .tabs button{padding-inline:clamp(11px,2vw,24px)}
+body .legend button{border-radius:var(--curve)}
+body .topbar+.shell{padding-top:clamp(23px,3.7vh,38px)}
+@media(hover:hover){
+ body .btn:hover,body .icon-btn:hover,body .text-btn:hover,.choice-button:hover,#home #theme:hover,#home #menu:hover{background:var(--tint);border-color:var(--edge)}
+ body .btn.primary:hover,#home .action:hover{background:var(--ink);color:var(--bg)}
+}
+@media(max-width:600px){
+ :root{--control:16px;--curve:12px;--glass-pad:16px;--gap:16px}
+ .shell{width:calc(100% - 32px)}
+ body .topbar{padding:8px 11px 8px 15px;margin-top:max(11px,env(safe-area-inset-top));border-radius:var(--radius)}
+ body .topbar .logo{width:26px;height:26px}
+ body .topbar+.shell{padding-top:20px}
+ body .topbar .row{gap:5px}
+ body .tabs button{font-size:13px;padding-inline:6px}
+ body .dock a{font-size:11px;gap:4px;min-height:54px}
+ body .item{gap:9px}body .tile,body .item .tile{width:31px;height:34px}
+ body .text-btn{padding:7px 10px;font-size:13px}
+ body .card h2{font-size:29px}
+ body .thirds .card h2{font-size:25px}
+ body .thirds .card{padding:12px 15px}
+ body #my-budget>h2{font-size:43px}
+ body .limits{gap:12px}
+ body .limits .row{gap:7px}
+ body .limits h3{font-size:15px}
+ body .limits small{font-size:12px}
+ body .limits .tile{width:30px;height:32px}
+ body .topbar .brand{font-size:17px;gap:6px}
+}
+@media(max-width:359px){body .topbar .brand{font-size:15px}body .topbar{padding-inline:9px}body .dock{width:calc(100% - 16px)}body .dock a{font-size:10px}body .dock .add svg{width:45px;height:45px}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-turn] main{view-transition-name:ledger}
+ html[data-turn=next]{--exit:-17%;--enter:22%}
+ html[data-turn=prev]{--exit:17%;--enter:-22%}
+ html[data-turn]::view-transition-old(ledger){animation:leave-page .28s ease-in both}
+ html[data-turn]::view-transition-new(ledger){animation:enter-page .38s cubic-bezier(.16,.7,.24,1) both}
+ @keyframes leave-page{to{translate:var(--exit) 0;opacity:0}}
+ @keyframes enter-page{from{translate:var(--enter) 0;opacity:0}}
+}
+/* Finishes applied to the same surfaces in every workspace. */
+body .toast{display:flex;align-items:center;gap:10px}
+body .toast svg{border:1px solid currentColor;padding:3px;border-radius:var(--circle);flex:none}
+body .bar-chart,body .bar,body .item,body .security-toggle,summary{border-radius:var(--curve)}
+body .track,.ruler,.ruler i,#week i{border-radius:var(--round)}
+body .dock .add svg{border-radius:var(--circle)}
+body .bar-chart{overflow:hidden}
+body .bar{align-items:end}
+body .bar svg,.track i,#week i{transform-origin:bottom}
+body .track i,.ruler i{transform-origin:left}
+body .donut svg{display:block}
+body .tile,body .legend button,body .tabs button{border-radius:var(--curve)}
+body .toast.bad{background:#922d23}
+@supports (backdrop-filter:blur(1px)){
+ :root[data-economy]{--frost:blur(19px) saturate(124%)}
+ :root[data-economy] body :is(.card,.tabs,.dock,.topbar) :is(button,.btn,input,textarea,.text-btn,.icon-btn){backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-economy]):not([data-software]) body:not(#home):before,html:not([data-economy]):not([data-software]) #home:before{animation:drift 26s ease-in-out infinite alternate}
+ @keyframes drift{0%{transform:translate3d(-4%,-4%,0) scale(1.02)}52%{transform:translate3d(4%,1%,0) scale(1.08)}100%{transform:translate3d(-2%,6%,0) scale(1.04)}}
+ .card,body .ledger,body .reminder{transition:box-shadow .32s,border-color .26s,scale .26s}
+ body .card:active:not(:has(input,textarea,glass-choice)),body .item:active{scale:.991}
+ body .card:focus-within{border-color:color-mix(in srgb,var(--primary) 34%,var(--rim))}
+ @media(hover:hover){
+  body .card:hover,#home details:hover{box-shadow:var(--floating);border-color:color-mix(in srgb,var(--rim),white 28%)}
+  body .dock a:hover svg:not(.add svg){translate:0 -2px}
+ }
+ body .toast{animation:receipt .48s cubic-bezier(.16,.8,.2,1.3)}
+ body .toast svg path{stroke-dasharray:32;animation:checkmark .45s ease-out .13s backwards}
+ @keyframes receipt{from{scale:.76;opacity:0;translate:0 16px}76%{scale:1.035}to{scale:1;opacity:1;translate:none}}
+ @keyframes checkmark{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}
+ dialog[open]{animation:dialog-in .25s cubic-bezier(.2,.8,.26,1)}
+ @keyframes dialog-in{from{scale:.95;opacity:.25}}
+ .bar-chart.run .bar svg,#week.run i{animation:grow-y .59s cubic-bezier(.16,.8,.24,1) backwards;animation-delay:var(--beat,0ms)}
+ .track.run i,.ruler.run i{animation:grow-x .84s cubic-bezier(.18,.75,.25,1) backwards}
+ .donut.run svg{animation:sweep .86s cubic-bezier(.2,.68,.1,1)}
+ @keyframes grow-y{from{transform:scaleY(0)}}
+ @keyframes grow-x{from{transform:scaleX(0)}}
+ @keyframes sweep{from{rotate:-125deg;scale:.66;opacity:0}70%{scale:1.025}to{scale:1}}
+}
+html[data-inking]{overflow-x:clip}
+html[data-inking] :is(a,button,input,textarea,.card,.ledger,.reminder){transition:none!important}
+html[data-inking]::view-transition-group(root){animation:none}
+html[data-inking]::view-transition-old(root),html[data-inking]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+@media(max-width:700px){
+ body .card :is(input,textarea,.choice-button,.btn,.tabs,.text-btn),body .topbar .icon-btn{backdrop-filter:none;-webkit-backdrop-filter:none}
+}

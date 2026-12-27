@@ -1,0 +1,8 @@
+main.shell{max-width:1040px}
+main>.card{padding-top:0;border:0}
+main>.stack .card h2{margin-bottom:6px;font:600 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+main>.stack .card{border-top-color:var(--ink)}
+@media(max-width:829px){.thirds{gap:13px}.thirds .card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:9px 0}.thirds .card h2{font-size:26px}.thirds:has(.card){gap:0}}
+body main>.card{padding:var(--glass-pad);border:1px solid var(--rim)}
+body main>.stack .card{border-color:var(--rim)}
+@media(max-width:829px){body .thirds:has(.card){gap:7px}body .thirds .card{padding:9px 15px}body main>.stack .card h2{font-size:13px}}

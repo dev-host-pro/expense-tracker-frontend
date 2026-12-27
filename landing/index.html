@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Expense Tracker — Take control of your money</title>
+<script src="/shared/core/theme.js"></script>
+<link rel="icon" href="/shared/assets/icons/logo.svg">
+<link rel="stylesheet" href="/shared/css/base.css">
+<link rel="stylesheet" href="/shared/css/glass.css">
+<link rel="stylesheet" href="/landing/index.css">
+<script type="module" src="/landing/index.js"></script>
+</head>
+<body id="home">
+<header class="mast">
+ <nav id="links" aria-label="Page"><a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ <div class="tools"><a href="/login.html?mode=signin" class="signin">Sign in <span>↗</span></a></div>
+</header>
+<main>
+<div id="set" aria-hidden="true">
+ <div class="measures"><span>Food<b>₹4,950</b></span><span>Rent<b>₹11,650</b></span><span>Travel<b>₹7,150</b></span></div>
+</div>
+<section class="cover" id="cover">
+ <h1><span>Take control</span><br>of your <em>money</em></h1>
+ <div class="intro"><p>Track your spending, plan a budget<br>and see what’s left.</p>
+ <a class="action" href="/login.html?mode=signup">Get started <span>↗</span></a></div>
+ <div class="edge"><a class="explore" href="#features"><span>↓</span> Scroll to explore</a><span class="drag"><b>↔</b> Drag to rotate</span></div>
+</section>
+<section id="features" class="register">
+ <div class="chapter">
+  <div class="caption">01 &nbsp; / &nbsp; Tracking</div>
+  <h2>Where did <br>it <em>go?</em></h2>
+  <p>Log a payment in seconds. Find it later by date, category or a few words from your note.</p>
+  <div class="ledger">
+   <div class="caption">Monthly statement <small>Sample data</small></div>
+   <dl><dt>Income</dt><dd>+ ₹72,000</dd><dt>Expenses</dt><dd>− ₹23,750</dd><dt>Balance</dt><dd>₹48,250</dd></dl>
+  </div>
+ </div>
+</section>
+<section class="planning" id="budget">
+ <div class="chapter"><div class="caption">02 &nbsp; / &nbsp; Categories</div>
+ <h2>What did you <em>spend?</em></h2>
+ <p>See where your money went, one category at a time.</p></div>
+ <div class="ledger">
+ <div class="caption">Monthly budget <small>Sample data</small></div>
+ <div class="total">₹23,750 <small>of ₹35,000</small></div>
+ <div class="ruler"><i></i></div>
+ <div class="caption"><small>68% spent</small><small>₹11,250 left</small></div>
+ </div>
+ <div class="keys" aria-hidden="true"><span>Food</span><span>Rent</span><span>Travel</span></div>
+</section>
+<section id="limits" class="meters">
+ <div class="chapter">
+  <div class="caption">03 &nbsp; / &nbsp; Budgeting</div>
+  <h2>Set your<br> <em>limits.</em></h2>
+  <p>Give each category a limit. Watch it fill with every payment.</p>
+  <div class="ledger"><div class="caption">Budget used <small>Sample data</small></div>
+   <dl><dt>Food</dt><dd>55%</dd><dt>Rent</dt><dd>78%</dd><dt>Travel</dt><dd>65%</dd></dl>
+  </div>
+ </div>
+</section>
+<section id="reports"  class="reports">
+ <div class="chapter"><div class="caption">04 &nbsp; / &nbsp; Reports</div>
+ <h2>Spot the<br><em>pattern.</em></h2>
+ <p>Compare weeks, months and years. Tap a category to see its share of your spending.</p>
+ <div class="ledger">
+ <div class="caption">Weekly spending <small>Sample data</small></div>
+ <div id="week"></div>
+ </div></div>
+ <div class="keys" aria-hidden="true"><span>Food</span><span>Rent</span><span>Travel</span></div>
+</section>
+<section class="notice" id="alerts">
+ <div class="chapter"><div class="caption">05 &nbsp; / &nbsp; Alerts</div>
+ <h2>Room to<br><em>adjust.</em></h2>
+ <p>Expense Tracker tells you when you’ve used 80% of a limit, when you reach it and when you go over.</p>
+ <div class="reminder"><strong>₹800</strong><span>left for groceries<br>80% of ₹4,000 spent</span></div>
+ <small>Sample budget alert</small></div>
+</section>
+<section class="gather" id="remainder">
+ <div class="chapter"><div class="caption">06 &nbsp; / &nbsp; Month end</div>
+ <h2>What’s <em>left?</em></h2>
+ <p>₹35,000 set aside. ₹23,750 spent.</p>
+ <div class="ledger"><div class="caption">Still available <small>Sample data</small></div>
+ <div class="total">₹11,250</div></div>
+ </div>
+</section>
+<section class="close"  id="start">
+ <div class="chapter"><div class="caption">Expense Tracker</div>
+ <h2>Start with<br><em>today.</em></h2><p>Make a record of the last thing you bought.</p>
+ <a class="action" href="/login.html?mode=signup">Get started <span>↗</span></a></div>
+</section>
+</main>
+<aside id="about">
+ <div class="caption">About Expense Tracker</div>
+ <p>One small habit. <em>Write it down.</em></p>
+ <p>Keep a record of what comes in and what goes out. Group payments by category, check the charts and adjust next month’s budget.</p>
+</aside>
+<aside id="faq"><h2>Questions</h2>
+<div>
+<details><summary>Do I need to link my bank?</summary><p>No. You enter your income and expenses yourself. We never ask for your bank credentials.</p></details>
+<details><summary>Can I change a transaction?</summary><p>Open History, choose a transaction and select Edit or Delete. Your totals update after the change.</p></details>
+<details><summary>Can I turn off alerts?</summary><p>Yes. Open Profile to choose which notifications to receive. You can also switch off alerts for your budget.</p></details>
+</div></aside>
+<footer id="contact">
+ <div><div class="wordmark"></div><p>A personal ledger for your everyday spending.</p></div>
+ <nav><a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a><a href="mailto:hello@example.com">Contact ↗</a></nav>
+ <small>© 2026 Expense Tracker</small>
+ <small class="credit">Historic ₹2, ₹10 and ₹100 notes · Reserve Bank of India, 1949 · <a href="https://www.data.gov.in/government-open-data-license-india" target="_blank" rel="noopener noreferrer">GODL India ↗</a></small>
+</footer>
+</body></html>

@@ -1,0 +1,18 @@
+@import url(variables.css);
+@import url(components.css);
+@import url(layout.css);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px;background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 var(--font);background:var(--bg);letter-spacing:-.015em;min-height:100svh;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1,h2,h3,strong,b{line-height:1.2}h1,h2{font-family:var(--display);font-weight:400;letter-spacing:-.022em;line-height:1.04}
+h1{font-size:clamp(46px,5vw,75px)}h2{font-size:clamp(31px,3vw,41px)}h3{font-size:17px;letter-spacing:-.02em}
+p,.muted,small{color:var(--muted)}small{font-size:14px}a{color:var(--primary);text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}button,summary,select,input[type=checkbox]{cursor:pointer}button{background:none;border:0;padding:0}button:disabled{opacity:.55;cursor:default}
+button,a,input,select,textarea,summary{transition:background .2s,box-shadow .2s,color .2s,transform .2s,border-color .2s}
+:focus-visible{outline:3px solid #299f7d;outline-offset:3px}::selection{background:#a3e6bb;color:#10281b}
+[hidden]{display:none!important}svg{display:block;flex-shrink:0}img{max-width:100%;display:block}hr{border:0;border-top:1px solid var(--edge);width:100%;margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+[data-theme=dark] .topbar .logo{filter:brightness(0) invert(.94) sepia(.15)}
+body:not(#home) h1,body:not(#home) h2{text-wrap:balance}
+body:not(#home) small{line-height:1.4}

@@ -1,0 +1,14 @@
+main.shell{max-width:870px}
+.card p{white-space:pre-wrap;margin-left:46px;max-width:64ch}
+.card h2{font:650 clamp(17px,2.5vw,21px)/1.35 var(--font);letter-spacing:-.025em}
+.card .tile{justify-content:start}
+.card .row{gap:10px}
+.unread .between:first-child small{color:var(--expense);font-weight:700}
+.unread .between:first-child small:before{content:"";display:inline-block;background:currentColor;width:7px;height:7px;border-radius:var(--circle);margin-right:8px;vertical-align:2px}
+main>.stack{gap:0}.card{padding:23px 0 14px}.card:first-child{border:0}
+.card .between:last-child{padding-left:46px}
+@media(max-width:600px){.card p,.card .between:last-child{padding-left:0;margin:0}.card p{font-size:15px}.card .tile{width:24px}.card small{font-size:12px}.tabs button{font-size:13px}.card .between:last-child{gap:4px}}
+main>.stack{gap:15px}
+body main .card h2{font:700 clamp(16px,2vw,21px)/1.32 var(--font)}
+body main .card:first-child{border:1px solid var(--rim)}
+@media(max-width:600px){body .card .row{gap:7px}.card>.between:first-child .row{max-width:100%}.tabs button{flex-grow:1}body .tabs button{font-size:12px;padding-inline:3px}}

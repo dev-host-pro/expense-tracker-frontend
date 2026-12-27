@@ -1,0 +1,36 @@
+main.shell{max-width:1000px}
+.profile-card:not(.editing){grid-template-columns:1fr;align-items:center;gap:20px}
+.profile-card .row{gap:17px;min-width:0}
+.profile-card .avatar{width:74px;height:74px;flex:none}
+.profile-card .badge{display:flex;gap:8px;align-items:center}
+.profile-card .badge:before{content:"";width:7px;height:7px;border-radius:var(--circle);background:var(--income)}
+.profile-card .locked{padding:12px 0;border-block:1px solid var(--edge);font-size:14px;color:var(--muted)}
+.profile-card .picture{gap:16px}
+.editing form .actions .btn{flex:1}
+input[type=file]{font-size:14px;padding:8px}
+input[type=file]::file-selector-button{border:0;padding:6px 9px;background:var(--sub);color:var(--primary);font-weight:600;border-radius:var(--curve)}
+.check{border-bottom:1px solid var(--edge);min-height:51px}
+.check:first-child{font-weight:700}
+.check input{order:1;margin-left:auto}
+.security-toggle{display:flex;align-items:center;gap:12px;text-align:left;font-weight:700;width:100%;min-height:44px}
+.security-toggle svg:last-child{margin-left:auto;transition:transform .23s}
+.security-toggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.security form{margin-top:18px}
+.resources .btn{justify-content:space-between;min-height:46px}
+.resources .btn:after{content:'↗';font-size:19px;font-weight:400}
+.resources .danger:after{content:'→'}
+@media(min-width:700px){
+ .profile-card:not(.editing){grid-template-columns:minmax(0,1fr) auto;gap:34px}
+ .profile-card .row{gap:24px}
+ .profile-card .avatar{width:90px;height:90px}
+ .editing form{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .locked,.editing form>.actions{grid-column:1/-1}
+ .editing form>.actions{width:360px}
+}
+@media(max-width:550px){
+ .profile-card>.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 15px}
+ .profile-card>.row .avatar{grid-row:span 2}
+ .profile-card>.row .grow{gap:3px}
+ .profile-card>.row .badge{justify-self:start}
+ .picture{flex-wrap:wrap}.picture .grow{flex-basis:185px}
+}

@@ -1,0 +1,31 @@
+glass-choice{display:grid;min-width:0;gap:7px;text-align:left;position:relative;align-content:start}
+.choice-title{font-size:14px;font-weight:650;display:block;cursor:pointer}
+.choice-button,.choice-option{font:500 16px/1.35 var(--font);text-align:left;display:flex;align-items:center;color:var(--ink);gap:11px;width:100%;cursor:pointer}
+.choice-button{min-width:0;min-height:49px;padding:10px 13px;justify-content:space-between}
+.choice-button svg,.choice-option svg{color:var(--primary);flex:none;display:block}
+.choice-value{min-width:0;display:flex;align-items:center;gap:10px}
+.choice-value span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.choice-button.placeholder .choice-value{color:var(--muted)}
+.choice-button>svg{transition:transform 200ms}
+.choice-button[aria-expanded=true]>svg{transform:rotate(180deg)}
+.choice-button[aria-expanded=true]{border-color:var(--primary)}
+.choice-button[aria-invalid=true]{border-color:var(--expense)}
+.choice-error{font-size:13px;color:var(--expense)}
+.choice-error:empty,.choice-list[hidden],glass-choice input[hidden]{display:none!important}
+.choice-list{
+ position:fixed;inset:auto;z-index:200;box-sizing:border-box;margin:0;padding:6px;
+ color:var(--ink);background:var(--grain),var(--panel-strong);border-radius:var(--control);border:1px solid var(--rim);
+ box-shadow:var(--floating);backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);
+ overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;
+ opacity:1;transform-origin:center top;animation:open-list .18s cubic-bezier(.17,.68,.28,1)
+}
+.choice-list[data-side=up]{transform-origin:center bottom}
+.choice-option{box-sizing:border-box;border-radius:var(--curve);min-height:46px;padding:10px 12px;line-height:1.4;overflow-wrap:anywhere;font-size:15px}
+.choice-option span{flex:1}
+.choice-option svg:last-child{visibility:hidden}
+.choice-option[aria-selected=true]{color:var(--primary);font-weight:750;background:var(--tint)}
+.choice-option[aria-selected=true] svg:last-child{visibility:visible}
+.choice-option.active{outline:1px solid var(--primary);outline-offset:-2px}
+@media(hover:hover){.choice-option:hover{background:var(--tint)}}
+@keyframes open-list{from{opacity:.1;transform:scale(.97,.91)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.choice-list{animation:none}}

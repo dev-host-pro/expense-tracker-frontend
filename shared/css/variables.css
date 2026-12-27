@@ -1,0 +1,11 @@
+@import url(type.css);
+:root{
+ color-scheme:light;--bg:#f4f0e7;--ink:#17271f;--muted:#515d54;--grey:#647166;--green:#154c38;--primary:#174e3b;--on:#fffaf0;--income:#0c6446;--expense:#ac3925;--amber:#915800;
+ --edge:#273c3036;--glass:#fffdf68a;--solid:#fbf8ef;--sub:#e5e6d9;--blur:blur(18px);
+ --shadow:0 6px 28px #18251812;--pad:clamp(18px,2.1vw,28px);
+ --gap:clamp(18px,1.9vw,28px);--font:Manrope,"Helvetica Neue",Arial,sans-serif;--display:"Instrument Serif","Times New Roman",serif;--mono:"Courier New",monospace
+}
+:root[data-theme=dark]{
+ color-scheme:dark;--bg:#171b18;--ink:#f6f0df;--muted:#c1c5b9;--grey:#a8afa5;--primary:#c1d4b8;--on:#12291f;--income:#92d4af;--expense:#ff9c82;--amber:#f6c376;
+ --edge:#eee7d23d;--glass:#ffffff08;--solid:#252c26;--sub:#2b372e;--shadow:0 10px 28px #0003
+}

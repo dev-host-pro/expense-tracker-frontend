@@ -1,0 +1,86 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://api.example.com/api/:path*"
+    },
+    {
+      "source": "/",
+      "destination": "/landing/index.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/landing/index.html"
+    },
+    {
+      "source": "/login.html",
+      "destination": "/login/login.html"
+    },
+    {
+      "source": "/home.html",
+      "destination": "/home/home.html"
+    },
+    {
+      "source": "/addtr.html",
+      "destination": "/addtr/addtr.html"
+    },
+    {
+      "source": "/history.html",
+      "destination": "/history/history.html"
+    },
+    {
+      "source": "/budget.html",
+      "destination": "/budget/budget.html"
+    },
+    {
+      "source": "/alerts.html",
+      "destination": "/alerts/alerts.html"
+    },
+    {
+      "source": "/profile.html",
+      "destination": "/profile/profile.html"
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/admin/admin.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    }
+  ]
+}

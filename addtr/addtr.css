@@ -1,0 +1,32 @@
+main.shell{max-width:790px}
+main form>.btn{min-height:52px}
+main form>.fields>label:nth-child(5){grid-column:1/-1}
+main>.card{border:0;padding-top:0}
+main input[name=amount]{font-size:29px;line-height:1;padding-block:4px;font-variant-numeric:tabular-nums;color:var(--primary)}
+main .fields{gap:17px 24px}
+@media(min-width:1100px){
+ main.shell{max-width:1120px;grid-template-columns:31% 1fr;gap:6vw;padding-top:8svh}
+ h1{font-size:clamp(68px,6.5vw,94px)}
+ main>.card{border-top:1px solid var(--ink);padding-top:6px}
+}
+@media(min-width:365px) and (max-width:599px){
+ main.shell{padding-top:21px;gap:14px}
+ main form.stack{gap:14px}
+ main .fields{grid-template-columns:1fr 1fr;gap:11px 14px}
+ main label{gap:5px}
+ main input,main select{padding-inline:10px}
+ main .fields>label:nth-child(-n+2){grid-column:1/-1}
+ main textarea{height:60px}
+}
+body main>.card{padding:var(--glass-pad);border:1px solid var(--rim)}
+main .choice-title{font-size:14px}
+@media(min-width:365px) and (max-width:599px){
+ main .fields>glass-choice:nth-child(2){grid-column:1/-1}
+ body main .choice-button{gap:6px;padding-inline:9px}
+ main .choice-value{gap:7px}
+ main form.stack{gap:12px}
+ main .fields{gap:10px 12px}
+ body .topbar+main.shell{padding-top:14px;gap:12px}
+ main .choice-title{line-height:1.4}
+ main h1{font-size:42px}
+}

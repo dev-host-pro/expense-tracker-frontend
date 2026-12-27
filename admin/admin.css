@@ -1,0 +1,25 @@
+.admin-login{margin:6vh auto 0;width:min(100%,435px);border:0}
+.admin-login .badge{justify-self:start;color:var(--expense)}
+.admin-login h1{margin-bottom:14px}
+.admin-login h1 em{color:var(--primary)}
+.details{width:min(810px,94vw)}
+.last-seen{min-width:210px}
+#accounts .item{padding:15px 5px}
+@media(min-width:900px){
+ main:has(.admin-login){max-width:1060px;grid-template-columns:1fr 44%;align-items:center;gap:5vw}
+ main:has(.admin-login):before{content:'';width:108%;height:66svh;background:url(/shared/assets/studio/opened.webp) center/contain no-repeat;transform:rotate(4deg) translateX(-5%)}
+ .admin-login{margin-top:0}
+}
+@media(max-width:650px){.item .last-seen{display:none}.thirds .card{align-content:space-between}}
+@media(max-width:829px){.thirds{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.thirds .card{padding-block:12px;min-height:80px}.thirds .card h2{font-size:clamp(20px,5.8vw,28px)}.thirds .card small{font-size:11px}main>.between h1{font-size:clamp(35px,9vw,60px)}}
+.details .thirds h2{font-size:22px}.details .card{padding:12px 0}
+@media(max-width:380px){#accounts .item{padding-inline:0}.details .grid{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:12px;padding-inline:4px}}
+@media(min-width:900px){main:has(.admin-login):before{mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
+body .admin-login{padding:var(--glass-pad);border:1px solid var(--rim)}
+@media(max-width:829px){
+ body .thirds{gap:12px}
+ body .thirds .card{padding:13px 11px}
+ body .thirds .card h2{font-size:clamp(18px,5.5vw,27px)}
+ body .thirds .card small{letter-spacing:.03em}
+ body .tabs button{font-size:12px;padding-inline:3px}
+}
